@@ -1,0 +1,638 @@
+/* =========================================
+   1. VARIABLES Y RESET
+   ========================================= */
+:root {
+    --gris-claro: #E8E8E8;
+    --crema: #F5F6E6;
+    --azul-acero: #54668E;
+    --azul-oscuro: #363955;
+    --azul-claro: #879EC6;
+    --morado: #59598E;
+
+    /* Colores semánticos */
+    --exito-bg: #dcfce7;
+    --exito-txt: #166534;
+    --alerta-bg: #fef3c7;
+    --alerta-txt: #92400e;
+    --peligro-bg: #fee2e2;
+    --peligro-txt: #991b1b;
+    --peligro-hover: #b91c1c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--gris-claro);
+    color: var(--azul-oscuro);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   2. ENCABEZADO Y PIE DE PÁGINA
+   ========================================= */
+.encabezado {
+    background: var(--azul-oscuro);
+    padding: 16px 0;
+}
+
+.barra {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--crema);
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.enlace {
+    color: var(--crema);
+    text-decoration: none;
+}
+
+.pie {
+    background: var(--azul-oscuro);
+    color: var(--gris-claro);
+    text-align: center;
+    padding: 16px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   3. SISTEMA DE BOTONES
+   ========================================= */
+.boton,
+.secundario,
+.btn-mini,
+.btn-inicio,
+.agregar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease,
+        border-color 0.2s ease, transform 0.12s ease,
+        box-shadow 0.2s ease;
+}
+
+.boton:active,
+.secundario:active,
+.btn-mini:active,
+.btn-inicio:active,
+.agregar:active {
+    transform: scale(0.98);
+}
+
+.boton:focus-visible,
+.secundario:focus-visible,
+.btn-mini:focus-visible,
+.btn-inicio:focus-visible,
+.agregar:focus-visible {
+    outline: 2px solid var(--azul-acero);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Primario */
+.boton {
+    background: var(--morado);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(54, 57, 85, 0.16);
+}
+
+.boton:hover {
+    background: var(--azul-oscuro);
+    box-shadow: 0 4px 12px rgba(54, 57, 85, 0.24);
+}
+
+/* Secundario */
+.secundario {
+    background: #ffffff;
+    color: var(--azul-oscuro);
+    border-color: var(--azul-claro);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.secundario:hover {
+    background: var(--gris-claro);
+    border-color: var(--azul-acero);
+}
+
+/* Botones compactos dentro de tarjetas */
+.btn-mini {
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    background: #ffffff;
+    color: var(--azul-oscuro);
+    border-color: rgba(84, 102, 142, 0.35);
+}
+
+.btn-mini:hover {
+    background: var(--morado);
+    color: #ffffff;
+    border-color: var(--morado);
+}
+
+.btn-mini.exito {
+    color: var(--exito-txt);
+    border-color: rgba(22, 101, 52, 0.3);
+    background: #f0fdf4;
+}
+
+.btn-mini.exito:hover {
+    background: var(--exito-txt);
+    color: #ffffff;
+    border-color: var(--exito-txt);
+}
+
+.btn-mini.peligro {
+    color: var(--peligro-txt);
+    border-color: rgba(153, 27, 27, 0.3);
+    background: #fef2f2;
+}
+
+.btn-mini.peligro:hover {
+    background: var(--peligro-hover);
+    color: #ffffff;
+    border-color: var(--peligro-hover);
+}
+
+/* Botón punteado de agregar */
+.agregar {
+    width: 100%;
+    padding: 18px 22px;
+    border: 2px dashed var(--azul-acero);
+    border-radius: 12px;
+    background: var(--crema);
+    color: var(--azul-acero);
+    font-size: 1rem;
+}
+
+.agregar:hover {
+    background: #ffffff;
+    border-color: var(--morado);
+    color: var(--morado);
+    box-shadow: 0 4px 14px rgba(54, 57, 85, 0.08);
+}
+
+.mas {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+/* Botón de volver al inicio */
+.btn-inicio {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--crema);
+    border-color: rgba(245, 246, 230, 0.22);
+    font-size: 0.9rem;
+}
+
+.btn-inicio:hover {
+    background: var(--crema);
+    color: var(--azul-oscuro);
+    border-color: var(--crema);
+}
+
+/* =========================================
+   4. HOMEPAGE (PORTADA Y TARJETAS)
+   ========================================= */
+.portada {
+    background: var(--azul-acero);
+    color: var(--crema);
+    text-align: center;
+    padding: 64px 0 110px;
+}
+
+.portada h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-bottom: 12px;
+}
+
+.opciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: -55px;
+    margin-bottom: 56px;
+}
+
+.tarjeta {
+    flex: 1 1 280px;
+    max-width: 330px;
+    background: #ffffff;
+    color: var(--azul-oscuro);
+    text-decoration: none;
+    border: 1px solid rgba(84, 102, 142, 0.18);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(54, 57, 85, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--azul-claro);
+    transition: background-color 0.25s ease;
+}
+
+.tarjeta:hover,
+.tarjeta:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(54, 57, 85, 0.16);
+    border-color: var(--azul-claro);
+}
+
+.tarjeta:hover::before {
+    background: var(--morado);
+}
+
+.tarjeta h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--azul-oscuro);
+}
+
+.tarjeta p {
+    flex: 1;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+    color: var(--azul-acero);
+}
+
+.tarjeta .boton {
+    width: 100%;
+    background: var(--crema);
+    color: var(--azul-oscuro);
+    border-color: rgba(89, 89, 142, 0.25);
+    box-shadow: none;
+}
+
+.tarjeta:hover .boton {
+    background: var(--morado);
+    color: #ffffff;
+    border-color: var(--morado);
+}
+
+/* =========================================
+   5. PÁGINAS INTERNAS Y BUSCADOR
+   ========================================= */
+.registro {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+.registro h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.busqueda {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.busqueda input,
+.busqueda select {
+    padding: 12px 14px;
+    border: 1px solid var(--azul-claro);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--azul-oscuro);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.busqueda input {
+    flex: 1;
+    min-width: 0;
+}
+
+.busqueda input:focus,
+.busqueda select:focus {
+    outline: none;
+    border-color: var(--morado);
+    box-shadow: 0 0 0 3px rgba(89, 89, 142, 0.15);
+}
+
+.vacio {
+    text-align: center;
+    margin-top: 32px;
+    color: var(--azul-acero);
+}
+
+/* =========================================
+   6. TARJETAS DE VEHÍCULOS Y MANTENIMIENTOS
+   ========================================= */
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.vehiculo {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(84, 102, 142, 0.14);
+    border-left: 6px solid var(--morado);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 14px rgba(54, 57, 85, 0.08);
+    overflow-wrap: anywhere;
+}
+
+.vehiculo-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.vehiculo-titulo h2 {
+    font-size: 1.25rem;
+    text-transform: capitalize;
+}
+
+.badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.placa {
+    background: var(--azul-oscuro);
+    color: var(--crema);
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.estado {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.estado.pendiente {
+    background: var(--alerta-bg);
+    color: var(--alerta-txt);
+}
+
+.estado.completado {
+    background: var(--exito-bg);
+    color: var(--exito-txt);
+}
+
+.estado.cancelado {
+    background: var(--peligro-bg);
+    color: var(--peligro-txt);
+}
+
+.datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.datos dt {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--azul-acero);
+    margin-bottom: 2px;
+}
+
+.datos dd {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.descripcion-texto {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--gris-claro);
+    font-size: 0.93rem;
+    color: var(--azul-acero);
+}
+
+.vehiculo-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gris-claro);
+}
+
+.fecha {
+    font-size: 0.82rem;
+    color: var(--azul-acero);
+}
+
+.acciones-tarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* =========================================
+   7. CHECKLIST DE EQUIPAMIENTO
+   ========================================= */
+.equipo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+}
+
+.equipo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(84, 102, 142, 0.2);
+    border-radius: 8px;
+    background: var(--crema);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.equipo-item:hover {
+    border-color: var(--morado);
+    background: #ffffff;
+}
+
+.equipo-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--morado);
+    cursor: pointer;
+}
+
+/* =========================================
+   8. MODALES (DIALOG)
+   ========================================= */
+dialog {
+    margin: auto;
+    width: min(640px, calc(100% - 32px));
+    max-height: 90vh;
+    border: 1px solid rgba(84, 102, 142, 0.2);
+    border-radius: 14px;
+    background: var(--crema);
+    color: var(--azul-oscuro);
+    padding: 28px;
+    box-shadow: 0 20px 45px rgba(54, 57, 85, 0.3);
+}
+
+dialog::backdrop {
+    background: rgba(54, 57, 85, 0.65);
+    backdrop-filter: blur(2px);
+}
+
+dialog h2 {
+    font-size: 1.35rem;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.campos label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.campos input,
+.campos select,
+.campos textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--azul-claro);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+    background: #ffffff;
+    color: var(--azul-oscuro);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campos input:focus,
+.campos select:focus,
+.campos textarea:focus {
+    outline: none;
+    border-color: var(--morado);
+    box-shadow: 0 0 0 3px rgba(89, 89, 142, 0.15);
+}
+
+.completo {
+    grid-column: 1 / -1;
+}
+
+.error {
+    color: var(--peligro-txt);
+    font-size: 0.88rem;
+    font-weight: 600;
+    min-height: 1.4em;
+    margin-top: 10px;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* =========================================
+   9. RESPONSIVE
+   ========================================= */
+@media (max-width: 600px) {
+    .busqueda {
+        flex-direction: column;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .vehiculo {
+        padding: 18px;
+    }
+
+    dialog {
+        padding: 20px;
+    }
+}

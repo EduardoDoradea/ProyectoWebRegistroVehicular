@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Carros | Mis carros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="barra">
+            <a href="homePage.html" class="btn-inicio" aria-label="Volver al inicio" title="Volver al inicio">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="registro">
+        <h1>Mis carros</h1>
+
+        <div class="busqueda">
+            <input type="search" id="buscar" placeholder="🔍 Buscar vehículo..." aria-label="Buscar vehículo">
+        </div>
+
+
+        <section class="lista" id="listaCarros">
+            <!-- Ejemplo de tarjeta (luego se genera con JS) -->
+            <article class="vehiculo">
+                <div class="vehiculo-titulo">
+                    <h2>Chevrolet Spark</h2>
+                    <span class="placa">P12300123</span>
+                </div>
+
+                <dl class="datos">
+                    <div>
+                        <dt>Año</dt>
+                        <dd>2005</dd>
+                    </div>
+                    <div>
+                        <dt>Color</dt>
+                        <dd>Beige</dd>
+                    </div>
+                    <div>
+                        <dt>No. VIN</dt>
+                        <dd>213123</dd>
+                    </div>
+                    <div>
+                        <dt>No. Chasis</dt>
+                        <dd>123123</dd>
+                    </div>
+                    <div>
+                        <dt>No. Motor</dt>
+                        <dd>123213</dd>
+                    </div>
+                    <div>
+                        <dt>Propietario</dt>
+                        <dd>Doradea</dd>
+                    </div>
+                </dl>
+
+                <div class="vehiculo-pie">
+                    <p class="fecha">Registrado: 28/12/2026</p>
+                    <div class="acciones-tarjeta">
+                        <button type="button" class="btn-mini"
+                            onclick="document.getElementById('modalEditarCarro').showModal()">Editar propietario</button>
+                        <button type="button" class="btn-mini peligro">Eliminar</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Modal para editar vehículo -->
+    <dialog id="modalEditarCarro">
+        <h2>Editar vehículo</h2>
+        <form method="dialog" id="formEditarCarro">
+            <div class="campos">
+                <label class="completo">Propietario <input type="text" name="propietario" required></label>
+            </div>
+            <p class="error" id="errorEditarCarro"></p>
+            <div class="acciones">
+                <button type="button" class="secundario" onclick="this.closest('dialog').close()">Cancelar</button>
+                <button type="submit" class="boton">Guardar cambios</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="pie">
+        <p>&copy; Registro de Carros</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Carros | Mantenimientos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="barra">
+            <a href="homePage.html" class="btn-inicio" aria-label="Volver al inicio">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="registro">
+        <h1>Mantenimientos</h1>
+
+        <div class="busqueda">
+            <input type="search" id="buscarMantenimiento" placeholder="🔍 Buscar por vehículo, tipo o descripción...">
+        </div>
+
+        <button type="button" class="agregar" onclick="document.getElementById('modalMantenimiento').showModal()">
+            <span class="mas">+</span> Registrar mantenimiento
+        </button>
+
+        <section class="lista" id="listaMantenimientos">
+            <!-- Ejemplo de tarjeta -->
+            <article class="vehiculo">
+                <div class="vehiculo-titulo">
+                    <h2>Cambio de aceite — Chevrolet Spark</h2>
+                    <div class="badges">
+                        <span class="estado pendiente">Pendiente</span>
+                        <span class="placa">P12300123</span>
+                    </div>
+                </div>
+
+                <dl class="datos">
+                    <div>
+                        <dt>Fecha programada</dt>
+                        <dd>15/01/2027</dd>
+                    </div>
+                    <div>
+                        <dt>Fecha realizado</dt>
+                        <dd>—</dd>
+                    </div>
+                    <div>
+                        <dt>Kilometraje</dt>
+                        <dd>142,500 km</dd>
+                    </div>
+                    <div>
+                        <dt>Próximo km</dt>
+                        <dd>147,500 km</dd>
+                    </div>
+                    <div>
+                        <dt>Próximo mant.</dt>
+                        <dd>15/07/2027</dd>
+                    </div>
+                    <div>
+                        <dt>Gasto</dt>
+                        <dd>$45.00</dd>
+                    </div>
+                </dl>
+
+                <p class="descripcion-texto">Cambio de aceite sintético 5W-30 y filtro de aceite.</p>
+
+                <div class="vehiculo-pie">
+                    <p class="fecha">Tipo: Preventivo</p>
+                    <div class="acciones-tarjeta">
+                        <button type="button" class="btn-mini">Completar</button>
+                        <button type="button" class="btn-mini">Editar</button>
+                        <button type="button" class="btn-mini peligro">Eliminar</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Modal para nuevo mantenimiento -->
+<dialog id="modalMantenimiento">
+    <h2>Registrar mantenimiento</h2>
+    <form method="dialog" id="formMantenimiento">
+        <div class="campos">
+            <label class="completo">Placa del vehículo
+                <input type="text" name="placa" id="inputPlacaVehiculo" required
+                    placeholder="Ej. P12300123">
+            </label>
+            <label class="completo">Tipo de mantenimiento
+                <input type="text" name="tipoMantenimiento" id="inputTipoMantenimiento" required
+                    placeholder="Ej. Cambio de aceite, frenos, afinación...">
+            </label>
+            <label class="completo">Gasto ($)
+                <input type="number" name="gasto" step="0.01" min="0" placeholder="0.00">
+            </label>
+            <label>Fecha realizado
+                <input type="date" name="fechaRealizado">
+            </label>
+            <label>Próximo mantenimiento
+                <input type="date" name="proximoMantenimiento">
+            </label>
+            <label class="completo">Descripción
+                <textarea name="descripcion" rows="3" required
+                    placeholder="Detalles del servicio o repuestos..."></textarea>
+            </label>
+        </div>
+        <p class="error" id="errorMantenimiento"></p>
+        <div class="acciones">
+            <button type="button" class="secundario" onclick="this.closest('dialog').close()">Cancelar</button>
+            <button type="submit" class="boton">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+    <footer class="pie">
+        <p>&copy; Registro de Carros</p>
+    </footer>
+</body>
+
+</html>

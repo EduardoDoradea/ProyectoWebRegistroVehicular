@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Carros | Registrar vehículo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="barra">
+            <a href="homePage.html" class="btn-inicio" aria-label="Volver al inicio" title="Volver al inicio">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="registro">
+        <h1>Mis vehículos</h1>
+
+        <button type="button" id="btnNuevo" class="agregar">
+            <span class="mas">+</span> Agregar vehículo
+        </button>
+
+        <p id="vacio" class="vacio">Todavía no hay vehículos registrados.</p>
+        <section id="lista" class="lista"></section>
+    </main>
+
+    <dialog id="modal">
+        <form id="formulario">
+            <h2>Nuevo vehículo</h2>
+            <div class="campos">
+                <label>Año <input name="anio" type="number" min="1900" max="2027" required></label>
+                <label>Marca <input name="marca" maxlength="255" required></label>
+                <label>Modelo <input name="modelo" maxlength="255" required></label>
+                <label>Color <input name="color" maxlength="255" required></label>
+                <label>Placa <input name="placa" maxlength="255" required></label>
+                <label>No. VIN <input name="vin" maxlength="255" required></label>
+                <label>No. Chasis <input name="chasis" maxlength="255" required></label>
+                <label>No. Motor <input name="motor" maxlength="255" required></label>
+                <label class="completo">Propietario <input name="propietario" maxlength="255" required></label>
+            </div>
+            <p id="error" class="error" role="alert"></p>
+            <div class="acciones">
+                <button type="button" id="btnCancelar" class="secundario">Cancelar</button>
+                <button type="submit" class="boton">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="pie">
+        <p>&copy; Registro de Carros</p>
+    </footer>
+
+    <script src="registroCarro.js"></script>
+</body>
+
+</html>
