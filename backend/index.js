@@ -5,6 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import rutaVehiculo from './routes/rutaVehiculo.js';
 import rutaEquip from './routes/rutaEquipamiento.js';
+import rutaManteni from './routes/rutaMantenimiento.js';
 
 const app = express();
 const PORT = process.env.DB_PORT || 4000;
@@ -22,7 +23,7 @@ app.use(express.static(frontendPath));
 
 app.use('/api/vehiculo', rutaVehiculo);
 app.use('/api/equip', rutaEquip);
-
+app.use("/api/manteni", rutaManteni);
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(frontendPath, "homePage.html"));
