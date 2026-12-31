@@ -1,21 +1,36 @@
 import { pool } from "../configSQL.js";
 
 //REGISTRO DE UN CARRO
-export const registroCarros = async (datosCarro) => {
+export const registroCarros = async (vehiculo) => {
     try {
+        const query = `
+    INSERT INTO Vehiculo (
+        anio, marca, modelo, color, placa, 
+        noVin, noChasis, noMotor, propietario
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+    `;
 
-        const { anio, marca, modelo, color, placa, noVin, noChasis, noMotor, propietario, fechaRegistro } = datosCarro;
+        const values = [
+            vehiculo.anio,
+            vehiculo.marca,
+            vehiculo.modelo,
+            vehiculo.color,
+            vehiculo.placa,
+            vehiculo.noVin,
+            vehiculo.noChasis,
+            vehiculo.noMotor,
+            vehiculo.propietario,
+        ];
 
-        const query = `INSERT INTO Vehiculo(anio, marca, modelo, color, placa, noVin, noChasis, noMotor, propietario)
-        VALUES(?,?,?,?,?,?,?,?,?)`;
+        const [resultado] = await pool.query(query, values);
 
-        const values = [anio, marca, modelo, color, placa, noVin, noChasis, noMotor, propietario, fechaRegistro];
-        const resultado = await pool.query(query, values);
-
-        return resultado.rows[0];
-
+        return {
+            idVehiculo: resultado.insertId,
+            ...vehiculo,
+        };
     } catch (error) {
-        console.error("Error en registrar productos en la base de datos:", error.message);
+        console.error("Error en registrar vehículo en la base de datos:", error.message);
         throw error;
     }
 };
@@ -44,7 +59,7 @@ export const mostrarCarros = async () => {
         return resultado[0];
 
     } catch (error) {
-        console.error("Error en mostrar carros en la base de datos:", error.message);
+        console.error("Error en mostrar carros en la base de datos:", error);
         throw error;
     }
 };

@@ -24,53 +24,19 @@
         <h1>Equipamiento</h1>
 
         <div class="busqueda">
-            <input type="search" id="buscar" placeholder="🔍 Buscar vehículo..." aria-label="Buscar vehículo">
+            <input type="search" id="buscar" placeholder="🔍 Buscar vehículo por propietario, placa, modelo o marca..." aria-label="Buscar vehículo">
         </div>
 
-        <section class="lista" id="listaEquipamiento">
-            <!-- Ejemplo de tarjeta con checklist -->
-            <article class="vehiculo">
-                <div class="vehiculo-titulo">
-                    <h2>Chevrolet Spark</h2>
-                    <span class="placa">P12300123</span>
-                </div>
+        <p id="vacio" class="vacio" style="display: none;">No se encontraron vehículos.</p>
 
-                <div class="equipo-grid">
-                    <label class="equipo-item">
-                        <input type="checkbox" name="gatoHidraulico" checked>
-                        <span>Gato hidráulico</span>
-                    </label>
-                    <label class="equipo-item">
-                        <input type="checkbox" name="conos" checked>
-                        <span>Conos</span>
-                    </label>
-                    <label class="equipo-item">
-                        <input type="checkbox" name="extintor">
-                        <span>Extintor</span>
-                    </label>
-                    <label class="equipo-item">
-                        <input type="checkbox" name="llantaRepuesto" checked>
-                        <span>Llanta de repuesto</span>
-                    </label>
-                    <label class="equipo-item">
-                        <input type="checkbox" name="cables">
-                        <span>Cables</span>
-                    </label>
-                </div>
-
-                <div class="vehiculo-pie">
-                    <p class="fecha">3 de 5 elementos completos</p>
-                    <div class="acciones-tarjeta">
-                        <button type="button" class="btn-mini">Guardar cambios</button>
-                    </div>
-                </div>
-            </article>
-        </section>
+        <section class="lista" id="listaEquipamiento"></section>
     </main>
 
     <footer class="pie">
         <p>&copy; Registro de Carros</p>
     </footer>
+
+    <script src="./equipamiento.js"></script>
 </body>
 
 </html>

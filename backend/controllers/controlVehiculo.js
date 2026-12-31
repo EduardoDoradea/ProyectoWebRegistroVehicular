@@ -45,7 +45,7 @@ export const postCarro = async (req, res) => {
     }
 };
 
-export const getBusqueda = async (req, res) => {
+export const postBusqueda = async (req, res) => {
     try {
         const { termino } = req.body;
 
