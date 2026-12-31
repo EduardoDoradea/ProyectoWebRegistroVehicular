@@ -8,7 +8,6 @@ import rutaVehiculo from './routes/rutaVehiculo.js';
 const app = express();
 const PORT = process.env.DB_PORT || 4000;
 
-// Necesario en ES Modules para usar __dirname
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const frontendPath = path.join(__dirname, "..", "Frontend");
