@@ -8,7 +8,7 @@ import rutaEquip from './routes/rutaEquipamiento.js';
 import rutaManteni from './routes/rutaMantenimiento.js';
 
 const app = express();
-const PORT = process.env.DB_PORT || 4000;
+const PORT = process.env.PORT || 3000;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
