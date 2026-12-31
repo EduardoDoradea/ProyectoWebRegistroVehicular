@@ -4,6 +4,7 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import rutaVehiculo from './routes/rutaVehiculo.js';
+import rutaEquip from './routes/rutaEquipamiento.js';
 
 const app = express();
 const PORT = process.env.DB_PORT || 4000;
@@ -20,6 +21,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(frontendPath));
 
 app.use('/api/vehiculo', rutaVehiculo);
+app.use('/api/equip', rutaEquip);
+
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(frontendPath, "homePage.html"));
