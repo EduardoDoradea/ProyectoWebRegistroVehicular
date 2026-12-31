@@ -24,67 +24,24 @@
         <h1>Mis carros</h1>
 
         <div class="busqueda">
-            <input type="search" id="buscar" placeholder="🔍 Buscar vehículo..." aria-label="Buscar vehículo">
+            <input type="search" id="buscar" placeholder="🔍 Buscar vehículo por propietario, placa, modelo o marca..." aria-label="Buscar vehículo">
         </div>
 
+        <p id="vacio" class="vacio" style="display: none;">No se encontraron vehículos.</p>
 
-        <section class="lista" id="listaCarros">
-            <!-- Ejemplo de tarjeta (luego se genera con JS) -->
-            <article class="vehiculo">
-                <div class="vehiculo-titulo">
-                    <h2>Chevrolet Spark</h2>
-                    <span class="placa">P12300123</span>
-                </div>
-
-                <dl class="datos">
-                    <div>
-                        <dt>Año</dt>
-                        <dd>2005</dd>
-                    </div>
-                    <div>
-                        <dt>Color</dt>
-                        <dd>Beige</dd>
-                    </div>
-                    <div>
-                        <dt>No. VIN</dt>
-                        <dd>213123</dd>
-                    </div>
-                    <div>
-                        <dt>No. Chasis</dt>
-                        <dd>123123</dd>
-                    </div>
-                    <div>
-                        <dt>No. Motor</dt>
-                        <dd>123213</dd>
-                    </div>
-                    <div>
-                        <dt>Propietario</dt>
-                        <dd>Doradea</dd>
-                    </div>
-                </dl>
-
-                <div class="vehiculo-pie">
-                    <p class="fecha">Registrado: 28/12/2026</p>
-                    <div class="acciones-tarjeta">
-                        <button type="button" class="btn-mini"
-                            onclick="document.getElementById('modalEditarCarro').showModal()">Editar propietario</button>
-                        <button type="button" class="btn-mini peligro">Eliminar</button>
-                    </div>
-                </div>
-            </article>
-        </section>
+        <section class="lista" id="listaCarros"></section>
     </main>
 
-    <!-- Modal para editar vehículo -->
+    <!-- Modal para editar propietario -->
     <dialog id="modalEditarCarro">
-        <h2>Editar vehículo</h2>
-        <form method="dialog" id="formEditarCarro">
+        <h2>Editar propietario</h2>
+        <form id="formEditarCarro">
             <div class="campos">
-                <label class="completo">Propietario <input type="text" name="propietario" required></label>
+                <label class="completo">Propietario <input type="text" name="propietario" id="inputPropietario" maxlength="255" required></label>
             </div>
-            <p class="error" id="errorEditarCarro"></p>
+            <p class="error" id="errorEditarCarro" role="alert"></p>
             <div class="acciones">
-                <button type="button" class="secundario" onclick="this.closest('dialog').close()">Cancelar</button>
+                <button type="button" id="btnCancelarEditar" class="secundario">Cancelar</button>
                 <button type="submit" class="boton">Guardar cambios</button>
             </div>
         </form>
@@ -93,6 +50,7 @@
     <footer class="pie">
         <p>&copy; Registro de Carros</p>
     </footer>
+    <script src="./carros.js"></script>
 </body>
 
 </html>
